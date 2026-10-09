@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Daily Affirmations</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Figtree:wght@400;600&family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--forest:#0C3B2E;--moss:#6D9773;--beige:#EEF1EA;--rose:#BB8A52;--gold:#FFBA00;--teal:#0C3B2E;--paper:#FAFBF6;
+--f-head:'Fraunces','Tajawal',Georgia,serif;--f-body:'Figtree','Tajawal',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}
+html,body{min-height:100%}
+body{font-family:var(--f-body);background:linear-gradient(160deg,var(--beige) 55%,#dde6d9);color:var(--forest);padding:16px;line-height:1.45}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:var(--forest);color:var(--beige);border-radius:20px;padding:14px 20px;max-width:1000px;margin:0 auto 16px}
+h1{font:800 1.4rem var(--f-head)}
+.stats{display:flex;gap:8px;flex-wrap:wrap;font-size:.85rem}
+.pill{background:rgba(255,255,255,.14);border-radius:99px;padding:6px 12px;white-space:nowrap}
+#timer{background:var(--gold);color:var(--forest);font-weight:600;font-variant-numeric:tabular-nums;min-width:110px;text-align:center}
+.bar{height:6px;background:rgba(12,59,46,.12);border-radius:9px;max-width:1000px;margin:0 auto 16px;overflow:hidden}
+#fill{height:100%;width:0;background:var(--moss);transition:width 1s linear}
+main{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:1000px;margin:0 auto}
+.gen{order:2}.ctx{order:1}
+h2{font:600 1.15rem var(--f-head);margin-bottom:4px}
+.sub{font-size:.85rem;color:var(--teal);margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.chip{border:2px solid var(--moss);background:transparent;color:var(--forest);border-radius:99px;padding:6px 14px;font-weight:600;transition:.2s}
+.chip[aria-pressed=true]{background:var(--moss);color:var(--forest)}
+.card{position:relative;height:178px;perspective:900px;margin-bottom:14px;animation:in .5s both}
+@keyframes in{from{opacity:0;transform:translateX(24px)}}
+.inner{position:absolute;inset:0;transition:transform .6s;transform-style:preserve-3d;cursor:pointer}
+.card.flip .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:18px;padding:16px 18px;display:flex;flex-direction:column;justify-content:space-between}
+.front{background:var(--paper);border:2px solid var(--moss)}
+.back{background:var(--forest);color:var(--beige);transform:rotateY(180deg)}
+.badge{align-self:flex-start;font-size:.75rem;font-weight:600;background:var(--gold);color:var(--forest);border-radius:99px;padding:2px 10px}
+.txt{font:600 1.15rem/1.3 var(--f-head)}
+.back .txt{font:400 .98rem/1.45 var(--f-body)}
+.read{align-self:flex-end;border:0;background:var(--teal);color:var(--beige);border-radius:99px;padding:7px 16px;font-weight:600}
+.read:disabled{background:var(--moss);color:var(--forest);cursor:default}
+.card.done .front{background:#e1ebdd}
+.hint{font-size:.72rem;opacity:.6}
+.spark{position:fixed;width:8px;height:8px;border-radius:50%;pointer-events:none;z-index:50;background:var(--gold);animation:sp .8s forwards}
+@keyframes sp{to{transform:translate(var(--x),var(--y)) scale(0);opacity:0}}
+#over{position:fixed;inset:0;background:rgba(12,59,46,.92);display:none;align-items:center;justify-content:center;z-index:100;padding:20px}
+#over.on{display:flex}
+.box{background:var(--beige);border-radius:24px;padding:32px;max-width:420px;text-align:center}
+.box h2{font:800 1.7rem var(--f-head);margin-bottom:10px}
+.box p{margin-bottom:8px}
+.lock{color:var(--teal);font-size:.85rem}
+#sync{font-size:.75rem;text-align:center;margin-top:8px;opacity:.7}
+[hidden]{display:none!important}
+button.pill{border:0;color:inherit;font:inherit;cursor:pointer}
+.panel{background:var(--paper);border:2px solid var(--moss);border-radius:18px;padding:18px;max-width:1000px;margin:0 auto 16px}
+.panel label{display:block;font-weight:600;margin:14px 0 4px}
+.panel label small{font-weight:400;color:var(--moss)}
+textarea,input,select{width:100%;font:inherit;border:2px solid var(--moss);border-radius:12px;padding:10px;background:#fff;color:var(--forest)}
+.grp{margin-bottom:8px}.grp .sub{margin:0 0 6px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px}
+.row>input,.row>select{flex:1;min-width:140px;width:auto}
+.mini{border:0;background:transparent;color:var(--teal);font-weight:600;text-decoration:underline;padding:4px}
+#list{list-style:none;padding:0;margin-top:12px}
+#list li{display:flex;gap:12px;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid rgba(12,59,46,.15)}
+.rt{display:flex;flex-direction:column;gap:6px;align-items:flex-start;flex:1}
+.ra{display:flex;flex-shrink:0}
+.empty{color:var(--moss)}
+#f-msg{font-weight:600;color:var(--teal)}
+@media(max-width:700px){main{grid-template-columns:1fr}.gen{order:1}.ctx{order:2}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head>
+<body>
+<header>
+  <h1>Today's Affirmations</h1>
+  <div class="stats">
+    <span class="pill" id="st-streak">🔥 0 day streak</span>
+    <span class="pill" id="st-pts">⭐ 0 pts</span>
+    <span class="pill" id="timer" aria-live="off">10:00</span>
+    <button class="pill" id="nav" type="button">✏️ Library</button>
+  </div>
+</header>
+<div class="bar" id="bar"><div id="fill"></div></div>
+<section id="auth" class="panel" hidden>
+  <h2>Sync across your devices</h2>
+  <p class="sub">Sign in once on each device and your streak, points, read cards and library follow you everywhere.</p>
+  <label for="a-e">Email</label><input id="a-e" type="email" autocomplete="email">
+  <label for="a-p">Password <small>(6+ characters)</small></label><input id="a-p" type="password" autocomplete="current-password">
+  <div class="row"><button class="read" id="a-in" type="button">Sign in</button><button class="chip" id="a-up" type="button">Create account</button><button class="chip" id="a-g" type="button">Continue with Google</button><button class="mini" id="a-no" type="button">Not now</button></div>
+  <p id="a-m" class="sub" role="status" style="margin-top:10px"></p>
+</section>
+<main id="main">
+  <section class="ctx" aria-label="Context affirmations">
+    <h2>For right now</h2><p class="sub">Pick up to 2 · about 3 min</p>
+    <div class="chips" id="chips"></div>
+    <div id="ctx"></div>
+  </section>
+  <section class="gen" aria-label="Life affirmations">
+    <h2>Life affirmations</h2><p class="sub"><span id="prog">0/5</span> read · about 7 min</p>
+    <div id="gen"></div>
+  </section>
+</main>
+<section id="lib" hidden>
+  <div class="panel">
+    <h2 id="fh">New affirmation</h2>
+    <label for="f-t">Affirmation <small>(shown on the front of the card)</small></label>
+    <textarea id="f-t" rows="3" maxlength="200" dir="auto" placeholder="I am enough as I am today."></textarea>
+    <label>Type <small>(the tag it belongs to)</small></label>
+    <div id="f-types"></div>
+    <button class="mini" id="nt-open" type="button">＋ New type</button>
+    <div class="row" id="nt" hidden>
+      <input id="nt-n" maxlength="20" placeholder="📖 Reading" aria-label="Type name">
+      <select id="nt-s" aria-label="Where it appears"><option value="daily">Daily life (right column)</option><option value="ctx">For right now (left column)</option></select>
+      <button class="read" id="nt-add" type="button">Add type</button>
+    </div>
+    <label for="f-l">Lesson or memory <small>(optional, shown on the back when you flip the card)</small></label>
+    <textarea id="f-l" rows="3" maxlength="500" dir="auto" placeholder="The time this was true for me..."></textarea>
+    <div class="row"><button class="read" id="f-save" type="button">Add affirmation</button><button class="chip" id="f-cancel" type="button" hidden>Cancel</button><span id="f-msg" role="status"></span></div>
+  </div>
+  <div class="panel">
+    <div class="row" style="margin-top:0"><h2>Library · <span id="count"></span></h2></div>
+    <div class="row"><input id="q" type="search" placeholder="Search" aria-label="Search"><select id="qt" aria-label="Filter by type"></select></div>
+    <div class="row"><button class="mini" id="exp" type="button">Export backup</button><label class="mini" style="margin:0;cursor:pointer">Import backup<input id="imp" type="file" accept=".json" hidden></label></div>
+    <ul id="list"></ul>
+    <button class="chip" id="more" type="button" hidden>Show more</button>
+  </div>
+</section>
+<p id="sync">Local only</p>
+<p style="text-align:center"><button class="mini" id="so" type="button" hidden>Sign out</button></p>
+<div id="over" role="dialog" aria-modal="true"><div class="box">
+  <h2>Beautifully done 🌸</h2>
+  <p id="sum"></p>
+  <p class="lock">Your 10 minutes are up. Close the tab and carry these with you. New cards arrive tomorrow.</p>
+  <p><a class="lock" id="mlink" href="?manage=1">Add or edit affirmations</a></p>
+</div></div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+/* ---------- CONFIG ---------- */
+const FIREBASE_CONFIG={apiKey:"AIzaSyCLXp-AWpXV0zXjz4v7P0_dF0aMUpAkOyk",authDomain:"daily-affirmations-f1ece.firebaseapp.com",projectId:"daily-affirmations-f1ece",appId:"1:1084124679471:web:d00719c69e5178fb45a5da"};
+const LIMIT=600, PTS=10, STREAK_BONUS=25, DAILY=5, EPOCH=Date.UTC(2026,0,1);
+const DOC_PATH=uid=>`users/${uid}/garden/affirmations`; // shared with the Habit Garden app
+
+/* ---------- DATA ---------- */
+const RAW={
+"Self-worth":"I am enough as I am today.|My worth is not measured by my output.|I deserve rest without earning it.|I speak to myself with kindness.|I am allowed to take up space.|My feelings are valid and welcome.|I am more than my mistakes.|I choose to trust myself.|I am proud of how far I've come.|I honor my own pace.|I deserve good things.|My voice matters.|I release the need to be perfect.|I am worthy of love and respect.|I am allowed to change my mind.|I celebrate my small wins.|I accept compliments gracefully.|I am my own safe place.|I belong exactly where I am.|I am learning to love who I'm becoming.",
+"Growth":"Every step forward counts, however small.|I learn something from every day.|Mistakes are how I get wiser.|I am growing even when it's quiet.|Progress over perfection.|I can do hard things, one at a time.|I welcome feedback as a gift.|My skills grow with every practice.|I let go of comparison.|I am becoming who I want to be.|Consistency beats intensity.|I begin before I feel ready.|Challenges shape my strength.|I am patient with my learning.|I trade doubt for curiosity.|Today's effort plants tomorrow's results.|I keep going, gently.|I turn setbacks into lessons.|I am allowed to start again.|Slow growth is still growth.",
+"Calm":"I breathe in calm and breathe out tension.|This moment is enough.|I let go of what I can't control.|Rest is part of my progress.|I release worry about tomorrow.|Peace begins with one deep breath.|I choose stillness over rushing.|My mind is allowed to be quiet.|I handle one thing at a time.|I am safe in this moment.|I soften my shoulders and unclench my jaw.|Nothing needs to be solved right now.|I give myself permission to pause.|Calm is my natural state.|I let the day unfold.|I put down what is too heavy today.|I move through stress with grace.|Quiet moments refill me.|I trust the timing of my life.|I am at ease where I am.",
+"Courage":"I act even when I'm afraid.|My fear does not decide for me.|I say yes to what scares and excites me.|I can set boundaries with love.|I trust my intuition.|I show up as myself.|I am brave enough to ask for help.|I take the first step today.|My dreams deserve my effort.|I face discomfort and grow.|I am allowed to say no.|I choose courage over comfort.|I share my work with the world.|I stand by my decisions.|I am stronger than I think.|I step into the unknown with trust.|I speak up for what matters.|I back myself, always.|Fear is excitement that forgot to breathe.|I finish what I start.",
+"Gratitude":"I am grateful for this breath.|Small joys surround me today.|I appreciate my body for carrying me.|I notice the good, however quiet.|I am thankful for people who care for me.|Today holds something beautiful.|I welcome abundance in many forms.|I'm grateful for lessons hidden in hard days.|I thank myself for showing up.|My life is full of small gifts.|I appreciate what I have right now.|I am lucky to keep learning.|Gratitude turns enough into plenty.|I savor ordinary moments.|I'm grateful for my own resilience.|Kindness returns to me.|I celebrate the day I've been given.|I am thankful for new beginnings.|I find beauty in simple things.|My heart is open and full."};
+
+// Context cards: [affirmation, lesson learned]
+const TAGS={
+study:{label:'📚 Studying',cards:[
+ ["I understand more than I give myself credit for.","Cramming the night before showed me I wasn't behind. I just needed short daily blocks."],
+ ["One focused hour beats five distracted ones.","My best sessions started with the phone in another room."],
+ ["Confusion means my brain is building something new.","The topics I hated first became the ones I explained best."]]},
+work:{label:'💼 Work',cards:[
+ ["I do my best work when I protect my focus.","Saying yes to everything made every task late. One clear priority a day fixed that."],
+ ["Asking questions is a skill, not a weakness.","The question I was too shy to ask would have saved me a whole day."],
+ ["Done and shared beats perfect and hidden.","My 'unfinished' work was usually good enough to ship. Feedback made it better."]]},
+off:{label:'🌴 Day Off',cards:[
+ ["Rest is productive. I recharge without guilt.","Skipping rest never made me faster. It made the next week heavier."],
+ ["I'm allowed to enjoy a slow day.","My best ideas often arrived on walks, not at the desk."],
+ ["Doing nothing is also something I choose.","Planning every hour of a day off left me more tired than work did."]]},
+low:{label:'🌧️ Low energy',cards:[
+ ["A small step is still a step.","On heavy days, five minutes of effort kept the habit alive without draining me."],
+ ["I can be gentle and still keep going.","Lowering the bar for one day protected my streak better than quitting."],
+ ["This feeling is weather. It will pass.","Every low stretch I've had eventually lifted, and I got through all of them."]]}};
+
+/* ---------- LIBRARY DATA (starter set, then editable in the Library page) ---------- */
+function seedLib(){
+  const tags=[...Object.keys(RAW).map(k=>({key:k.toLowerCase(),label:k,scope:'daily'})),...Object.entries(TAGS).map(([k,v])=>({key:k,label:v.label,scope:'ctx'}))];
+  const items=[];
+  Object.entries(RAW).forEach(([k,s])=>s.split('|').forEach(t=>items.push({id:'g'+items.length,n:items.length,t,type:k.toLowerCase(),lesson:''})));
+  Object.entries(TAGS).forEach(([k,v])=>v.cards.forEach((c,i)=>items.push({id:`c-${k}-${i}`,n:items.length,t:c[0],type:k,lesson:c[1]})));
+  return {tags,items,seq:items.length,updated:0};
+}
+let LIB;try{LIB=JSON.parse(localStorage.getItem('aff-lib'))}catch{}
+if(!LIB||!LIB.items)LIB=seedLib();
+
+/* ---------- STATE ---------- */
+const $=s=>document.querySelector(s);
+const pad=n=>String(n).padStart(2,'0');
+const keyOf=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const TODAY=keyOf(new Date());
+const YEST=keyOf(new Date(Date.now()-864e5));
+const now=new Date();
+const DAYNUM=Math.floor((Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())-EPOCH)/864e5);
+const blank=()=>({points:0,streak:0,best:0,lastDay:'',days:{},updated:0});
+let S;
+try{S=Object.assign(blank(),JSON.parse(localStorage.getItem('aff-state')))}catch{S=blank()}
+const day=()=>S.days[TODAY]||(S.days[TODAY]={read:[],secs:0,done:false,counted:false});
+let tags=[];try{tags=JSON.parse(localStorage.getItem('aff-tags'))||[]}catch{}
+const ctxTags=()=>LIB.tags.filter(t=>t.scope==='ctx');
+
+/* ---------- ROTATION ---------- */
+const card=i=>({id:i.id,t:i.t,lesson:i.lesson,cat:(LIB.tags.find(t=>t.key===i.type)||{label:''}).label});
+// 5 cards/day from every "daily" type, in the order they were added; wraps after the last one
+function dailyGeneral(){
+  const daily=new Set(LIB.tags.filter(t=>t.scope==='daily').map(t=>t.key));
+  const pool=LIB.items.filter(i=>daily.has(i.type));
+  if(!pool.length)return [];
+  const n=Math.min(DAILY,pool.length),start=(((DAYNUM*DAILY)%pool.length)+pool.length)%pool.length;
+  return Array.from({length:n},(_,i)=>card(pool[(start+i)%pool.length]));
+}
+// 3 context cards from the selected types, advancing through each type's cards day by day
+function contextCards(){
+  const ps=tags.map(k=>LIB.items.filter(i=>i.type===k));
+  const counts=ps.length>1?[2,1]:[3];
+  if(ps.length>1&&DAYNUM%2)counts.reverse();
+  const out=[];
+  ps.forEach((p,j)=>{const c=Math.min(counts[j],p.length);for(let n=0;n<c;n++)out.push(card(p[(DAYNUM*counts[j]+n)%p.length]))});
+  return out;
+}
+
+/* ---------- AUDIO + SPARKLES ---------- */
+let ac;
+function chime(){
+  try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();
+    [523.25,659.25,783.99].forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.1;
+      o.frequency.value=f;o.type='sine';g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+.5);
+      o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.5)})}catch{}
+}
+function sparkle(el){
+  const r=el.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+  const cols=['#FFBA00','#6D9773','#BB8A52','#FAFBF6'];
+  for(let i=0;i<14;i++){const s=document.createElement('span');s.className='spark';
+    const a=Math.random()*6.28,d=30+Math.random()*50;
+    s.style.cssText=`left:${cx}px;top:${cy}px;background:${cols[i%4]};--x:${Math.cos(a)*d}px;--y:${Math.sin(a)*d}px`;
+    document.body.append(s);setTimeout(()=>s.remove(),850)}
+}
+
+/* ---------- RENDER ---------- */
+function cardEl(c,i){
+  const isRead=day().read.includes(c.id);
+  const el=document.createElement('div');
+  el.className='card'+(isRead?' done':'');el.style.animationDelay=i*70+'ms';
+  el.innerHTML=`<div class="inner" tabindex="0" role="button" aria-label="Flip card">
+    <div class="face front"><span class="badge"></span><p class="txt"></p>
+      <button class="read"></button></div>
+    <div class="face back"><span class="badge"></span><p class="txt"></p><span class="hint">Tap to flip back</span></div></div>`;
+  el.querySelectorAll('.badge')[0].textContent=c.cat;
+  el.querySelectorAll('.badge')[1].textContent=c.lesson?'Lesson learned':'Take a moment';
+  el.querySelector('.front .txt').textContent=c.t;el.querySelectorAll('.txt').forEach(x=>x.dir='auto');
+  el.querySelector('.back .txt').textContent=c.lesson||'Say it slowly, out loud or in your head, and notice how it lands.';
+  const btn=el.querySelector('.read');
+  btn.textContent=isRead?'Read ✓':'Read mindfully ✓';btn.disabled=isRead;
+  const inner=el.querySelector('.inner');
+  const flip=()=>{begin();el.classList.toggle('flip')};
+  inner.onclick=flip;
+  inner.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flip()}};
+  btn.onclick=e=>{e.stopPropagation();markRead(c,el,btn)};
+  return el;
+}
+const EMPTY_GEN='No daily affirmations yet. Add some in the Library.',EMPTY_CTX='No cards for this type yet. Add some in the Library.';
+function fill(sel,list,msg){
+  $(sel).replaceChildren(...(list.length?list.map(cardEl):[Object.assign(document.createElement('p'),{className:'sub',textContent:msg})]));
+}
+function renderCols(){fill('#gen',dailyGeneral(),EMPTY_GEN);fill('#ctx',contextCards(),EMPTY_CTX)}
+function renderChips(){
+  tags=tags.filter(k=>ctxTags().some(t=>t.key===k)).slice(0,2);
+  if(!tags.length&&ctxTags()[0])tags=[ctxTags()[0].key];
+  $('#chips').replaceChildren(...ctxTags().map(t=>{
+    const b=document.createElement('button');b.className='chip';b.textContent=t.label;
+    b.setAttribute('aria-pressed',tags.includes(t.key));
+    b.onclick=()=>{begin();
+      if(tags.includes(t.key)){if(tags.length>1)tags=tags.filter(x=>x!==t.key)}
+      else{tags.push(t.key);if(tags.length>2)tags.shift()}      // max 2, oldest drops off
+      localStorage.setItem('aff-tags',JSON.stringify(tags));renderChips();fill('#ctx',contextCards(),EMPTY_CTX)};
+    return b}));
+}
+function renderStats(){
+  $('#st-streak').textContent=`🔥 ${S.streak} day streak`;
+  $('#st-pts').textContent=`⭐ ${S.points} pts`;
+  const gen=dailyGeneral(),g=gen.filter(c=>day().read.includes(c.id)).length;
+  $('#prog').textContent=`${g}/${gen.length}`;
+}
+
+/* ---------- GAME LOGIC ---------- */
+function markRead(c,el,btn){
+  if(day().done||day().read.includes(c.id))return;
+  begin();day().read.push(c.id);
+  el.classList.add('done');btn.textContent='Read ✓';btn.disabled=true;
+  sparkle(btn);chime();qualify();persist();renderStats();
+}
+// A day counts toward the streak once 5 cards are read or the 10 minutes finish
+function qualify(){const d=day();if(!d.counted&&(d.read.length>=DAILY||d.done))d.counted=true;recalc()}
+const nextKey=k=>{const [y,m,d]=k.split('-').map(Number);return keyOf(new Date(y,m-1,d+1))};
+// Points, streak and best are always derived from the daily history, so two devices can merge without double counting
+function recalc(){
+  const ds=Object.keys(S.days).sort();let pts=0;
+  ds.forEach(k=>{const d=S.days[k];pts+=d.read.length*PTS+(d.counted?STREAK_BONUS:0)});
+  let run=0,best=0,prev=null;
+  ds.filter(k=>S.days[k].counted).forEach(k=>{run=prev&&nextKey(prev)===k?run+1:1;best=Math.max(best,run);prev=k});
+  S.points=pts;S.best=best;S.lastDay=prev||'';S.streak=prev&&(prev===TODAY||prev===YEST)?run:0;
+}
+// Union of two devices' histories: cards read, longest time, finished flags
+function mergeState(r){
+  Object.entries(r.days||{}).forEach(([k,rd])=>{
+    const ld=S.days[k];if(!ld){S.days[k]=rd;return}
+    ld.read=[...new Set([...ld.read,...(rd.read||[])])];ld.secs=Math.max(ld.secs||0,rd.secs||0);
+    ld.done=!!(ld.done||rd.done);ld.counted=!!(ld.counted||rd.counted);
+  });
+  recalc();
+}
+const sig=d=>Object.keys(d||{}).sort().map(k=>{const x=d[k];return k+':'+[...(x.read||[])].sort().join(',')+':'+Math.floor(x.secs||0)+':'+!!x.done+':'+!!x.counted}).join('|');
+const readSig=()=>JSON.stringify(Object.keys(S.days).sort().map(k=>S.days[k].read.slice().sort()));
+
+/* ---------- TIMER (hard stop) ---------- */
+let started=false,last=0;
+function begin(){if(!started&&!day().done){started=true;last=Date.now()}}
+function drawTimer(){
+  const left=Math.max(0,LIMIT-day().secs),m=Math.floor(left/60),s=Math.floor(left%60);
+  $('#timer').textContent=`${pad(m)}:${pad(s)}`;
+  $('#fill').style.width=Math.min(100,day().secs/LIMIT*100)+'%';
+}
+setInterval(()=>{
+  if(!started||document.hidden||day().done)return;     // only counts while the tab is visible
+  const n=Date.now();day().secs+=(n-last)/1000;last=n;drawTimer();
+  if(Math.floor(day().secs)%5===0)persist();
+  if(day().secs>=LIMIT)finish();
+},1000);
+document.addEventListener('visibilitychange',()=>{last=Date.now();persist()});
+function finish(){
+  const d=day();d.secs=LIMIT;d.done=true;qualify();persist();renderStats();drawTimer();showOver();chime();
+}
+function showOver(){
+  const d=day();
+  $('#sum').textContent=`You read ${d.read.length} cards today · ${S.streak} day streak · ${S.points} points.`;
+  $('#over').classList.add('on');document.body.style.overflow='hidden';
+}
+
+/* ---------- STORAGE + FIRESTORE ---------- */
+let ref=null,saveT;
+function persist(){
+  S.updated=Date.now();
+  localStorage.setItem('aff-state',JSON.stringify(S));
+  clearTimeout(saveT);
+  if(ref)saveT=setTimeout(()=>ref.set(S,{merge:true}).then(()=>$('#sync').textContent='Synced ☁️').catch(()=>$('#sync').textContent='Sync failed, saved locally'),1200);
+}
+let unsub=[];
+const setSync=t=>$('#sync').textContent=t;
+async function initCloud(){
+  if(!FIREBASE_CONFIG.projectId||typeof firebase==='undefined')return;
+  try{firebase.initializeApp(FIREBASE_CONFIG);firebase.auth().onAuthStateChanged(u=>u?startSync(u):signedOut())}
+  catch(e){setSync('Offline mode ('+(e.code||'cloud unavailable')+')')}
+}
+function signedOut(){
+  unsub.forEach(f=>f());unsub=[];ref=libCol=tagsRef=null;
+  $('#so').hidden=true;$('#auth').hidden=false;setSync('Not signed in · saved on this device only');
+}
+function applyRemote(r){
+  const before=sig(r.days),cardsBefore=readSig();
+  mergeState(r);S.updated=Math.max(S.updated||0,r.updated||0);
+  localStorage.setItem('aff-state',JSON.stringify(S));
+  renderStats();drawTimer();
+  if(readSig()!==cardsBefore)renderCols();
+  if(day().done&&!MANAGE&&!$('#over').classList.contains('on'))showOver();
+  if(sig(S.days)!==before)persist();        // we had something the other device lacked: send it back
+}
+async function pullLib(t){
+  const q=await libCol.get();
+  LIB={tags:t.tags,items:q.docs.map(d=>d.data()).sort((a,b)=>a.n-b.n),seq:0,updated:t.updated};
+  LIB.seq=LIB.items.reduce((m,i)=>Math.max(m,i.n||0),0);
+  localStorage.setItem('aff-lib',JSON.stringify(LIB));refreshAll();
+  if(!$('#lib').hidden){renderForm();renderTypeFilter();renderList()}
+}
+async function startSync(user){
+  const uid=user.uid,db=firebase.firestore(),who=user.email||'your account';
+  $('#auth').hidden=true;$('#so').hidden=false;setSync('Syncing…');
+  ref=db.doc(DOC_PATH(uid));libCol=db.collection(`users/${uid}/affirmationLib`);tagsRef=db.doc(`users/${uid}/garden/affirmationTags`);
+  try{
+    const snap=await ref.get();
+    if(snap.exists)applyRemote(snap.data());
+    persist();
+    const ts=await tagsRef.get(),cu=ts.exists?(ts.data().updated||0):0;
+    if(!ts.exists||(LIB.updated||0)>cu){
+      LIB.updated=LIB.updated||Date.now();localStorage.setItem('aff-lib',JSON.stringify(LIB));
+      await pushAll();await tagsRef.set({tags:LIB.tags,updated:LIB.updated});
+    }else if(cu>(LIB.updated||0))await pullLib(ts.data());
+    // live listeners: changes made on another device show up here within a second or two
+    unsub.push(ref.onSnapshot(s=>{if(s.exists&&!s.metadata.hasPendingWrites)applyRemote(s.data())}));
+    unsub.push(tagsRef.onSnapshot(s=>{if(s.exists&&!s.metadata.hasPendingWrites&&(s.data().updated||0)>(LIB.updated||0))pullLib(s.data())}));
+    setSync('Synced ☁️ '+who);
+  }catch(e){setSync('Sync problem ('+(e.code||'error')+'). Saved on this device.')}
+}
+const authErr=e=>({'auth/invalid-credential':'Email or password is wrong.','auth/invalid-email':'That email address looks wrong.','auth/email-already-in-use':'This email already has an account. Use Sign in.','auth/weak-password':'Password needs at least 6 characters.','auth/popup-blocked':'The popup was blocked. Use email instead.','auth/unauthorized-domain':'Add this website to Authorized domains in Firebase.'}[e.code]||'Could not sign in ('+(e.code||'error')+')');
+const authDo=fn=>{$('#a-m').textContent='';fn().catch(e=>$('#a-m').textContent=authErr(e))};
+$('#a-in').onclick=()=>authDo(()=>firebase.auth().signInWithEmailAndPassword($('#a-e').value.trim(),$('#a-p').value));
+$('#a-up').onclick=()=>authDo(()=>firebase.auth().createUserWithEmailAndPassword($('#a-e').value.trim(),$('#a-p').value));
+$('#a-g').onclick=()=>authDo(()=>firebase.auth().signInWithPopup(new firebase.auth.GoogleAuthProvider()));
+$('#a-no').onclick=()=>$('#auth').hidden=true;
+$('#so').onclick=()=>firebase.auth().signOut();
+
+/* ---------- LIBRARY PAGE (add / edit / delete, up to 1000) ---------- */
+const MAX=1000,MANAGE=new URLSearchParams(location.search).has('manage');
+let editing=null,formType=null,shown=50,libCol=null,tagsRef=null;
+const uid8=()=>'u'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const msg=t=>{$('#f-msg').textContent=t;clearTimeout(msg.t);msg.t=setTimeout(()=>$('#f-msg').textContent='',3500)};
+function refreshAll(){renderChips();renderCols();renderStats();drawTimer()}
+async function pushAll(){
+  for(let i=0;i<LIB.items.length;i+=400){
+    const b=firebase.firestore().batch();
+    LIB.items.slice(i,i+400).forEach(it=>b.set(libCol.doc(it.id),it));await b.commit();
+  }
+}
+function saveLib(op){
+  LIB.updated=Date.now();localStorage.setItem('aff-lib',JSON.stringify(LIB));
+  if(!tagsRef)return;
+  const p=op.all?pushAll():op.del?libCol.doc(op.del).delete():op.set?libCol.doc(op.set.id).set(op.set):Promise.resolve();
+  p.then(()=>tagsRef.set({tags:LIB.tags,updated:LIB.updated})).catch(()=>msg('Saved on this device. Cloud sync will retry next time.'));
+}
+function renderForm(){
+  $('#f-types').replaceChildren(...[['daily','Daily life · right column'],['ctx','For right now · left column']].map(([sc,lab])=>{
+    const g=document.createElement('div');g.className='grp';g.innerHTML='<p class="sub"></p><div class="chips"></div>';
+    g.firstChild.textContent=lab;
+    LIB.tags.filter(t=>t.scope===sc).forEach(t=>{
+      const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=t.label;
+      b.setAttribute('aria-pressed',formType===t.key);b.onclick=()=>{formType=t.key;renderForm()};
+      g.lastChild.append(b)});
+    return g}));
+}
+function renderTypeFilter(){
+  const cur=$('#qt').value;
+  $('#qt').replaceChildren(new Option('All types',''),...LIB.tags.map(t=>new Option(t.label,t.key)));
+  $('#qt').value=cur;
+}
+function resetForm(){
+  editing=null;$('#f-t').value='';$('#f-l').value='';
+  $('#fh').textContent='New affirmation';$('#f-save').textContent='Add affirmation';$('#f-cancel').hidden=true;
+}
+function renderList(){
+  const q=$('#q').value.trim().toLowerCase(),ft=$('#qt').value,tm=Object.fromEntries(LIB.tags.map(t=>[t.key,t]));
+  const rows=LIB.items.filter(i=>(!ft||i.type===ft)&&(!q||(i.t+' '+i.lesson).toLowerCase().includes(q))).reverse();
+  $('#count').textContent=`${LIB.items.length} / ${MAX}`;
+  const ul=$('#list');
+  ul.replaceChildren(...rows.slice(0,shown).map(i=>{
+    const li=document.createElement('li');
+    li.innerHTML='<div class="rt"><p dir="auto"></p><span class="badge"></span></div><div class="ra"><button class="mini" type="button">Edit</button><button class="mini" type="button">Delete</button></div>';
+    li.querySelector('p').textContent=i.t+(i.lesson?'  📖':'');
+    li.querySelector('.badge').textContent=(tm[i.type]||{label:'?'}).label;
+    const [e,d]=li.querySelectorAll('.mini');
+    e.onclick=()=>{editing=i.id;formType=i.type;$('#f-t').value=i.t;$('#f-l').value=i.lesson||'';
+      $('#fh').textContent='Edit affirmation';$('#f-save').textContent='Save changes';$('#f-cancel').hidden=false;
+      renderForm();$('#f-t').focus();$('#f-t').scrollIntoView({behavior:'smooth',block:'center'})};
+    d.onclick=()=>{
+      if(d.dataset.armed){LIB.items=LIB.items.filter(x=>x.id!==i.id);if(editing===i.id)resetForm();saveLib({del:i.id});renderList();refreshAll()}
+      else{d.dataset.armed=1;d.textContent='Tap again to delete';setTimeout(()=>{delete d.dataset.armed;d.textContent='Delete'},3000)}};
+    return li}));
+  if(!rows.length)ul.innerHTML='<li class="empty">Nothing here yet.</li>';
+  $('#more').hidden=rows.length<=shown;
+}
+function openLib(on){
+  $('#lib').hidden=!on;$('#main').hidden=on;$('#bar').hidden=on;
+  $('#nav').textContent=on?'← Back to today':'✏️ Library';
+  if(on){renderForm();renderTypeFilter();renderList()}else if(day().done)showOver();
+}
+$('#nav').onclick=()=>openLib($('#lib').hidden);
+$('#f-cancel').onclick=resetForm;
+$('#f-save').onclick=()=>{
+  const t=$('#f-t').value.trim(),lesson=$('#f-l').value.trim();
+  if(!t)return msg('Write the affirmation first.');
+  if(!formType)return msg('Pick a type for it.');
+  if(editing){const it=LIB.items.find(i=>i.id===editing);Object.assign(it,{t,type:formType,lesson});saveLib({set:it});msg('Changes saved ✓')}
+  else{
+    if(LIB.items.length>=MAX)return msg(`The library is full (${MAX}). Delete one to add more.`);
+    const it={id:uid8(),n:++LIB.seq,t,type:formType,lesson};LIB.items.push(it);saveLib({set:it});msg('Added ✓');
+  }
+  resetForm();renderList();refreshAll();$('#f-t').focus();
+};
+$('#nt-open').onclick=()=>{$('#nt').hidden=!$('#nt').hidden;$('#nt-n').focus()};
+$('#nt-add').onclick=()=>{
+  const label=$('#nt-n').value.trim();if(!label)return msg('Name the new type first.');
+  const key='x'+Date.now().toString(36);LIB.tags.push({key,label,scope:$('#nt-s').value});formType=key;
+  saveLib({});$('#nt-n').value='';$('#nt').hidden=true;renderForm();renderTypeFilter();refreshAll();
+};
+$('#q').oninput=()=>{shown=50;renderList()};
+$('#qt').onchange=()=>{shown=50;renderList()};
+$('#more').onclick=()=>{shown+=50;renderList()};
+$('#exp').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(LIB,null,1)],{type:'application/json'}));a.download='affirmations-library.json';a.click()};
+$('#imp').onchange=async e=>{
+  try{
+    const d=JSON.parse(await e.target.files[0].text());let add=0;
+    (d.tags||[]).forEach(t=>{if(!LIB.tags.some(x=>x.key===t.key))LIB.tags.push(t)});
+    (d.items||[]).forEach(it=>{if(LIB.items.length<MAX&&it.t&&!LIB.items.some(x=>x.id===it.id)){LIB.items.push({id:it.id||uid8(),n:++LIB.seq,t:it.t,type:it.type,lesson:it.lesson||''});add++}});
+    saveLib({all:true});renderForm();renderTypeFilter();renderList();refreshAll();msg(`Imported ${add} affirmations`);
+  }catch{msg('That file could not be read.')}
+  e.target.value='';
+};
+{const qp=new URLSearchParams(location.search);qp.set('manage','1');$('#mlink').href='?'+qp}
+
+/* ---------- INIT ---------- */
+recalc();refreshAll();
+if(MANAGE)openLib(true);else if(day().done)showOver();
+initCloud();
+</script>
+</body></html>
