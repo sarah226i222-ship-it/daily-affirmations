@@ -2,6 +2,13 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Daily Affirmations</title>
+<meta name="description" content="A calm 10-minute daily practice of affirmation cards, with streaks and progress.">
+<meta name="theme-color" content="#0C3B2E">
+<meta name="application-name" content="Daily Affirmations">
+<meta name="apple-mobile-web-app-title" content="Affirmations">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTUiIGZpbGw9IiMwQzNCMkUiLz48Y2lyY2xlIGN4PSIzMiIgY3k9IjIzIiByPSIxMC41IiBmaWxsPSIjRkZCQTAwIi8+PHBhdGggZD0iTTMyIDUzQzMyIDQzIDI1IDM4IDE0IDM4LjVDMTQuNSA0OC41IDIxIDUzIDMyIDUzWiIgZmlsbD0iIzlCQzA5RiIvPjxwYXRoIGQ9Ik0zMiA1M0MzMiA0MyAzOSAzOCA1MCAzOC41QzQ5LjUgNDguNSA0MyA1MyAzMiA1M1oiIGZpbGw9IiM2RDk3NzMiLz48cGF0aCBkPSJNMzIgNTNWNDEiIHN0cm9rZT0iI0VFRjFFQSIgc3Ryb2tlLXdpZHRoPSIyLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgZmlsbD0ibm9uZSIvPjwvc3ZnPg==">
+<link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAABmJLR0QA/wD/AP+gvaeTAAADh0lEQVRYhcWXS2wbVRSGvzt+xPX4Fad+KE2D1EiAEElTKipK06pBQoRFYYVUjLqoKBJ0lxUqj1WhCxasQWKBhCKEChJiw4KqiaABlAbFSVRS3MQkJQp+NE7c2mlSe3xZpHEcPNgzTlr+1cw9/z3/P/fOOVdXsBWK2tN5kpJ4VQh5EEQQsLA9FIEFgfwRoXx658r4lcqg2Hjw9nTu06T4GjiwTcFakFLIz/PWO2cZml0tG7gv/isQeIDilRjMeVZe5PvpNQVQ7n/5wxIH6HVlnR8DCLWnMyKkGHiI4hsoSakcVIDI/yAOoAildNYqJE+Znfl4YJXI/iWeCKwB8Hu6iYFxP3+km0zlkZLnhetIVxETpfb2sSTnjqewCLllXJOCC4MhPvopaMZDUTEjfqo7w3u9ySpxAIuQvP9cgte6l8wYsCpGmULAO73Jurx3jycQoi6tDMMGOvxrtHkKdXl7vQX2Na/tvIEWp2Y46W7VONewgcUV40fCrbxxrmEDM5km5m/b6vL+ytqILxkvR8MGpIQLg6G6vA+HwsjqItm+AYAvon4+GAyhyerfXJOC85fDDESbzaREuI50mfC7jp3qhA0b2EmY2oIHAWut4JlTL2OzWVnO5kikFrl2PU4qndmcbFkvt6K2Wfder8rePQGafS6cTjtascSloWhjBlr8PsJBf/n9pb6jxGZu8s13l0ndWuLc6TcAOP/ZJ3g9Ks8ceozWcMuWHMvZfC2J2lvw59x81dijHe30vxWhvS2M6nSgOh0Edns50XeoShwgmVpu3MDI2BRSp6gdDjunIydQFAUhFHqPdmGz6yymhBvxhcYNzM4tcHVsSjfm87oIBf34vE5U1aHLmY4vkE7XX4FiLcLFby8xcW1aN+b3eXCpu3RjczdT/Dyib74CmqWpPfQ64PsvRklKopMxkukMPo8Ln9ddjrU2hykUC9z4O14eS6eXGfktxtjEjO72/QsJq4QfgDP1mNHJGNHJGB63SltrkGafG1efm5XVu/wyMkU+v8pi5jYrd+/VS7UJKUaE8/D+A4oiR2mgKen1AXMQJy2F+WTC/kgoDDxtdnpJSkpmjr5KaRjNDU/0KwA590o/MNhQpsaQsmjKK0BpfQ2nM9q9jl1f2TR7qxCim4pL605DwKjFwgvZ4fFZ9ITch598FqG8ieCYhD3UadcGoAFJ4CqIL3PD4xeB0kbwHxsZLrIA5TYhAAAAAElFTkSuQmCC">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Figtree:wght@400;600&family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{--forest:#0C3B2E;--moss:#6D9773;--beige:#EEF1EA;--rose:#BB8A52;--gold:#FFBA00;--teal:#0C3B2E;--paper:#FAFBF6;
@@ -12,7 +19,8 @@ body{font-family:var(--f-body);background:linear-gradient(160deg,var(--beige) 55
 button{font:inherit;cursor:pointer}
 :focus-visible{outline:3px solid var(--teal);outline-offset:2px}
 header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:var(--forest);color:var(--beige);border-radius:20px;padding:14px 20px;max-width:1000px;margin:0 auto 16px}
-h1{font:800 1.4rem var(--f-head)}
+h1{font:800 1.4rem var(--f-head);display:flex;align-items:center;gap:10px}
+.logo{width:34px;height:34px;flex:none;border-radius:10px;box-shadow:0 0 0 1.5px rgba(255,255,255,.2)}
 .stats{display:flex;gap:8px;flex-wrap:wrap;font-size:.85rem}
 .pill{background:rgba(255,255,255,.14);border-radius:99px;padding:6px 12px;white-space:nowrap}
 #timer{background:var(--gold);color:var(--forest);font-weight:600;font-variant-numeric:tabular-nums;min-width:110px;text-align:center}
@@ -25,11 +33,11 @@ h2{font:600 1.15rem var(--f-head);margin-bottom:4px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
 .chip{border:2px solid var(--moss);background:transparent;color:var(--forest);border-radius:99px;padding:6px 14px;font-weight:600;transition:.2s}
 .chip[aria-pressed=true]{background:var(--moss);color:var(--forest)}
-.card{position:relative;height:178px;perspective:900px;margin-bottom:14px;animation:in .5s both}
+.card{position:relative;perspective:900px;margin-bottom:14px;animation:in .5s both}
 @keyframes in{from{opacity:0;transform:translateX(24px)}}
-.inner{position:absolute;inset:0;transition:transform .6s;transform-style:preserve-3d;cursor:pointer}
+.inner{position:relative;display:grid;min-height:178px;transition:transform .6s;transform-style:preserve-3d;cursor:pointer}
 .card.flip .inner{transform:rotateY(180deg)}
-.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:18px;padding:16px 18px;display:flex;flex-direction:column;justify-content:space-between}
+.face{position:relative;grid-area:1/1;-webkit-backface-visibility:hidden;backface-visibility:hidden;border-radius:18px;padding:16px 18px;display:flex;flex-direction:column;justify-content:space-between;gap:10px}
 .front{background:var(--paper);border:2px solid var(--moss)}
 .back{background:var(--forest);color:var(--beige);transform:rotateY(180deg)}
 .badge{align-self:flex-start;font-size:.75rem;font-weight:600;background:var(--gold);color:var(--forest);border-radius:99px;padding:2px 10px}
@@ -66,14 +74,69 @@ textarea,input,select{width:100%;font:inherit;border:2px solid var(--moss);borde
 #f-msg{font-weight:600;color:var(--teal)}
 @media(max-width:700px){main{grid-template-columns:1fr}.gen{order:1}.ctx{order:2}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* rich text */
+mark{background:var(--gold);color:var(--forest);border-radius:4px;padding:0 3px}
+b{font-weight:800}
+u{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.txt{overflow-wrap:anywhere}
+textarea{resize:none;overflow-y:auto;max-height:55vh;min-height:92px;line-height:1.5}
+.fmt{display:flex;gap:6px;align-items:center;margin-bottom:6px}
+.fmt button{border:2px solid var(--moss);background:var(--paper);color:var(--forest);border-radius:10px;min-width:40px;height:36px;font-weight:700}
+.fmt button:hover{background:var(--beige)}
+.fmt .cnt{margin-inline-start:auto;font-size:.75rem;opacity:.7}
+.prev{margin-top:8px;border:2px dashed var(--moss);border-radius:12px;padding:10px;background:var(--paper);line-height:1.5}
+/* dashboard */
+#dash .panel h2{margin-bottom:10px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
+.tile{background:var(--beige);border:2px solid var(--moss);border-radius:16px;padding:12px;text-align:center;animation:in .5s both}
+.tile .ti{font-size:1.4rem;display:block}
+.tile b{display:block;font:800 1.7rem var(--f-head)}
+.tile small{font-size:.8rem}
+.cal-h{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.cal-h h2{margin:0}
+.cal-h .chip{padding:4px 16px;font-size:1.2rem;line-height:1.2}
+.cal-h .chip:disabled{opacity:.35;cursor:default}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.dn{font-size:.75rem;font-weight:600;text-align:center;opacity:.75}
+.cell{aspect-ratio:1;border:0;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--forest);background:rgba(12,59,46,.07);animation:cellin .45s both;animation-delay:calc(var(--i)*18ms);position:relative;padding:2px;transition:transform .15s}
+.cell .d{font-size:.68rem;position:absolute;top:4px;inset-inline-start:7px;opacity:.8}
+.cell .n{font:800 1rem var(--f-head);margin-top:9px}
+.cell.l1{background:#d3e4d0}.cell.l2{background:#9bc09f}
+.cell.l3{background:#3F7050;color:var(--beige)}.cell.l4{background:var(--forest);color:var(--beige)}
+.cell.ctd{box-shadow:inset 0 0 0 2px var(--gold)}
+.cell.today{outline:2px solid var(--forest);outline-offset:1px}
+.cell.fut{opacity:.35;cursor:default}
+.cell.sel{transform:scale(1.1)}
+@keyframes cellin{from{opacity:0;transform:scale(.6)}}
+.legend{display:flex;gap:4px;align-items:center;font-size:.75rem;margin-top:10px}
+.legend i{width:16px;height:16px;border-radius:5px;display:inline-block}
+#cal-info{margin-top:10px;font-weight:600;min-height:1.5em}
+.bars{display:flex;gap:4px;align-items:flex-end;height:170px}
+.bc{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:3px;height:100%}
+.bc i{width:100%;max-width:26px;background:var(--moss);border-radius:8px 8px 3px 3px;transform-origin:bottom;animation:grow .7s both;animation-delay:calc(var(--i)*45ms)}
+.bc.t i{background:var(--gold)}
+.bc small{font-size:.65rem}
+.bc .v{font-size:.7rem;font-weight:600}
+@keyframes grow{from{transform:scaleY(0)}}
+/* celebration + set dialog */
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:200}
+#more-dlg{position:fixed;inset:0;background:rgba(12,59,46,.78);display:none;align-items:center;justify-content:center;z-index:90;padding:20px}
+#more-dlg.on{display:flex}
+#more-dlg .read{align-self:auto}
+.box{animation:pop .5s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes pop{from{transform:scale(.7);opacity:0}}
 </style></head>
 <body>
 <header>
-  <h1>Today's Affirmations</h1>
+  <h1><svg class="logo" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="#0C3B2E"/><circle cx="32" cy="23" r="10.5" fill="#FFBA00"/><path d="M32 53C32 43 25 38 14 38.5C14.5 48.5 21 53 32 53Z" fill="#9BC09F"/><path d="M32 53C32 43 39 38 50 38.5C49.5 48.5 43 53 32 53Z" fill="#6D9773"/><path d="M32 53V41" stroke="#EEF1EA" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg>Today's Affirmations</h1>
   <div class="stats">
     <span class="pill" id="st-streak">🔥 0 day streak</span>
     <span class="pill" id="st-pts">⭐ 0 pts</span>
+    <span class="pill" id="st-round">🧩 Set 1</span>
     <span class="pill" id="timer" aria-live="off">10:00</span>
+    <button class="pill" id="snd" type="button" aria-label="Sound on">🔊</button>
+    <button class="pill" id="dnav" type="button">📊 Dashboard</button>
     <button class="pill" id="nav" type="button">✏️ Library</button>
   </div>
 </header>
@@ -101,7 +164,7 @@ textarea,input,select{width:100%;font:inherit;border:2px solid var(--moss);borde
   <div class="panel">
     <h2 id="fh">New affirmation</h2>
     <label for="f-t">Affirmation <small>(shown on the front of the card)</small></label>
-    <textarea id="f-t" rows="3" maxlength="200" dir="auto" placeholder="I am enough as I am today."></textarea>
+    <textarea id="f-t" rows="3" maxlength="500" dir="auto" placeholder="I am enough as I am today."></textarea>
     <label>Type <small>(the tag it belongs to)</small></label>
     <div id="f-types"></div>
     <button class="mini" id="nt-open" type="button">＋ New type</button>
@@ -111,7 +174,7 @@ textarea,input,select{width:100%;font:inherit;border:2px solid var(--moss);borde
       <button class="read" id="nt-add" type="button">Add type</button>
     </div>
     <label for="f-l">Lesson or memory <small>(optional, shown on the back when you flip the card)</small></label>
-    <textarea id="f-l" rows="3" maxlength="500" dir="auto" placeholder="The time this was true for me..."></textarea>
+    <textarea id="f-l" rows="3" maxlength="1500" dir="auto" placeholder="The time this was true for me..."></textarea>
     <div class="row"><button class="read" id="f-save" type="button">Add affirmation</button><button class="chip" id="f-cancel" type="button" hidden>Cancel</button><span id="f-msg" role="status"></span></div>
   </div>
   <div class="panel">
@@ -122,13 +185,33 @@ textarea,input,select{width:100%;font:inherit;border:2px solid var(--moss);borde
     <button class="chip" id="more" type="button" hidden>Show more</button>
   </div>
 </section>
+<section id="dash" hidden>
+  <div class="panel"><h2>Your progress</h2><div class="tiles" id="tiles"></div></div>
+  <div class="panel">
+    <div class="cal-h"><button class="chip" id="cm-prev" type="button" aria-label="Previous month">‹</button><h2 id="cm-title"></h2><button class="chip" id="cm-next" type="button" aria-label="Next month">›</button></div>
+    <div class="cal" id="cal"></div>
+    <div class="legend">Less <i style="background:rgba(12,59,46,.12)"></i><i style="background:#d3e4d0"></i><i style="background:#9bc09f"></i><i style="background:#3F7050"></i><i style="background:#0C3B2E"></i> More · <i style="box-shadow:inset 0 0 0 2px #FFBA00"></i> streak day</div>
+    <p id="cal-info" role="status"></p>
+  </div>
+  <div class="panel"><h2>Last 14 days</h2><div class="bars" id="bars"></div></div>
+  <div class="panel"><h2>Weeks of the month above</h2><div class="bars" id="wk"></div><p class="sub" id="wk-info" style="margin:10px 0 0"></p></div>
+  <div class="panel"><h2>Months compared</h2><div class="bars" id="mo"></div><p class="sub" id="mo-info" style="margin:10px 0 0"></p></div>
+  <div class="panel"><h2>Best day of the week</h2><div class="bars" id="wd"></div><p class="sub" id="wd-info" style="margin:10px 0 0"></p></div>
+</section>
 <p id="sync">Local only</p>
 <p style="text-align:center"><button class="mini" id="so" type="button" hidden>Sign out</button></p>
 <div id="over" role="dialog" aria-modal="true"><div class="box">
   <h2>Beautifully done 🌸</h2>
   <p id="sum"></p>
-  <p class="lock">Your 10 minutes are up. Close the tab and carry these with you. New cards arrive tomorrow.</p>
-  <p><a class="lock" id="mlink" href="?manage=1">Add or edit affirmations</a></p>
+  <p class="lock" id="lk"></p>
+  <p><a class="lock" id="dlink" href="?dash=1">See my dashboard</a> · <a class="lock" id="mlink" href="?manage=1">Add or edit affirmations</a></p>
+</div></div>
+
+<div id="more-dlg" role="dialog" aria-modal="true" aria-labelledby="m-t"><div class="box">
+  <h2 id="m-t">Set complete 🌟</h2>
+  <p id="m-left"></p>
+  <p class="lock" id="m-est"></p>
+  <div class="row" style="justify-content:center"><button class="read" id="m-yes" type="button">Yes, another set</button><button class="chip" id="m-no" type="button">I'm done for today</button></div>
 </div></div>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -189,37 +272,164 @@ const DAYNUM=Math.floor((Date.UTC(now.getFullYear(),now.getMonth(),now.getDate()
 const blank=()=>({points:0,streak:0,best:0,lastDay:'',days:{},updated:0});
 let S;
 try{S=Object.assign(blank(),JSON.parse(localStorage.getItem('aff-state')))}catch{S=blank()}
-const day=()=>S.days[TODAY]||(S.days[TODAY]={read:[],secs:0,done:false,counted:false});
+const day=()=>S.days[TODAY]||(S.days[TODAY]={read:[],secs:0,done:false,counted:false,rounds:1});
 let tags=[];try{tags=JSON.parse(localStorage.getItem('aff-tags'))||[]}catch{}
 const ctxTags=()=>LIB.tags.filter(t=>t.scope==='ctx');
 
+/* ---------- RICH TEXT (**bold**  ==highlight==  __underline__) ---------- */
+const esc=t=>String(t||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const rich=t=>esc(t).replace(/\*\*([\s\S]+?)\*\*/g,'<b>$1</b>').replace(/==([\s\S]+?)==/g,'<mark>$1</mark>').replace(/__([\s\S]+?)__/g,'<u>$1</u>').replace(/\n/g,'<br>');
+const strip=t=>String(t||'').replace(/\*\*|==|__/g,'');
+
 /* ---------- ROTATION ---------- */
+// Each extra set a day moves the rotation forward, so the next set (and tomorrow) always shows new cards
+const rIdx=()=>Math.max(0,(day().rounds||1)-1);
+const extraBefore=()=>Object.keys(S.days).filter(k=>k<TODAY).reduce((a,k)=>a+Math.max(0,(S.days[k].rounds||1)-1),0);
+const stepNum=()=>DAYNUM+extraBefore()+rIdx();
 const card=i=>({id:i.id,t:i.t,lesson:i.lesson,cat:(LIB.tags.find(t=>t.key===i.type)||{label:''}).label});
 // 5 cards/day from every "daily" type, in the order they were added; wraps after the last one
 function dailyGeneral(){
   const daily=new Set(LIB.tags.filter(t=>t.scope==='daily').map(t=>t.key));
   const pool=LIB.items.filter(i=>daily.has(i.type));
   if(!pool.length)return [];
-  const n=Math.min(DAILY,pool.length),start=(((DAYNUM*DAILY)%pool.length)+pool.length)%pool.length;
+  const n=Math.min(DAILY,pool.length),start=(((stepNum()*DAILY)%pool.length)+pool.length)%pool.length;
   return Array.from({length:n},(_,i)=>card(pool[(start+i)%pool.length]));
 }
 // 3 context cards from the selected types, advancing through each type's cards day by day
 function contextCards(){
   const ps=tags.map(k=>LIB.items.filter(i=>i.type===k));
   const counts=ps.length>1?[2,1]:[3];
-  if(ps.length>1&&DAYNUM%2)counts.reverse();
+  const sn=stepNum();if(ps.length>1&&sn%2)counts.reverse();
   const out=[];
-  ps.forEach((p,j)=>{const c=Math.min(counts[j],p.length);for(let n=0;n<c;n++)out.push(card(p[(DAYNUM*counts[j]+n)%p.length]))});
+  ps.forEach((p,j)=>{const c=Math.min(counts[j],p.length);for(let n=0;n<c;n++)out.push(card(p[(sn*counts[j]+n)%p.length]))});
   return out;
 }
 
 /* ---------- AUDIO + SPARKLES ---------- */
-let ac;
+let ac,MUTE=localStorage.getItem('aff-mute')==='1';
+const rnd=(a,b)=>a+Math.random()*(b-a);
+function AC(){
+  if(MUTE)return null;
+  try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();return ac}catch{return null}
+}
 function chime(){
-  try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();
-    [523.25,659.25,783.99].forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.1;
-      o.frequency.value=f;o.type='sine';g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+.5);
-      o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.5)})}catch{}
+  const a=AC();if(!a)return;
+  [523.25,659.25,783.99].forEach((f,i)=>{const o=a.createOscillator(),g=a.createGain(),t=a.currentTime+i*.1;
+    o.frequency.value=f;o.type='sine';g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+.5);
+    o.connect(g).connect(a.destination);o.start(t);o.stop(t+.5)});
+}
+// Crowd applause made of many short random claps
+function applause(dur,vol){
+  const a=AC();if(!a)return;
+  const sr=a.sampleRate,n=Math.floor(sr*dur),buf=a.createBuffer(1,n,sr),d=buf.getChannelData(0);
+  for(let c=0,N=Math.floor(dur*95);c<N;c++){
+    const t=(Math.random()+Math.random()+Math.random())/3,st=Math.floor(t*(n-1)),len=Math.floor(sr*rnd(.012,.04)),amp=rnd(.3,1);
+    for(let i=0;i<len&&st+i<n;i++)d[st+i]+=(Math.random()*2-1)*amp*Math.exp(-i/(len*.3));
+  }
+  let mx=0;for(let i=0;i<n;i++)mx=Math.max(mx,Math.abs(d[i]));
+  for(let i=0;i<n;i++)d[i]/=mx||1;
+  const src=a.createBufferSource(),bp=a.createBiquadFilter(),g=a.createGain(),t0=a.currentTime;
+  src.buffer=buf;bp.type='bandpass';bp.frequency.value=2000;bp.Q.value=.45;
+  g.gain.setValueAtTime(vol,t0);g.gain.linearRampToValueAtTime(0,t0+dur);
+  src.connect(bp).connect(g).connect(a.destination);src.start(t0);
+}
+function popSnd(){
+  const a=AC();if(!a)return;
+  const sr=a.sampleRate,b=a.createBuffer(1,Math.floor(sr*.09),sr),d=b.getChannelData(0);
+  for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.exp(-i/(sr*.012));
+  const s=a.createBufferSource(),g=a.createGain();s.buffer=b;g.gain.value=.3;s.connect(g).connect(a.destination);s.start();
+}
+function boom(){
+  const a=AC();if(!a)return;
+  const t=a.currentTime,o=a.createOscillator(),g=a.createGain();
+  o.type='sine';o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(40,t+.4);
+  g.gain.setValueAtTime(.22,t);g.gain.exponentialRampToValueAtTime(.001,t+.45);
+  o.connect(g).connect(a.destination);o.start(t);o.stop(t+.5);
+}
+
+/* ---------- CELEBRATION (confetti cannons, fireworks, balloons that pop) ---------- */
+const REDUCED=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let cv,cx,FW=0,FH=0,parts=[],balls=[],pend=0,raf=0,lastT=0;
+const FXC=['#FFBA00','#6D9773','#BB8A52','#FAFBF6','#EEF1EA','#ff7a90','#5ec8e5','#b48cff'];
+function fxSize(){const r=Math.min(2,devicePixelRatio||1);FW=innerWidth;FH=innerHeight;cv.width=FW*r;cv.height=FH*r;cx.setTransform(r,0,0,r,0,0)}
+function fxInit(){
+  if(cv)return;
+  cv=document.createElement('canvas');cv.id='fx';cv.setAttribute('aria-hidden','true');document.body.append(cv);
+  cx=cv.getContext('2d');addEventListener('resize',fxSize);fxSize();
+}
+function fxStart(){if(!raf){lastT=performance.now();raf=requestAnimationFrame(loop)}}
+const later=(ms,fn)=>{pend++;setTimeout(()=>{pend--;fn();fxStart()},ms)};
+function confetti(x,y,n,ang,spread,speed){
+  for(let i=0;i<n;i++){
+    const a=(ang+rnd(-spread/2,spread/2))*Math.PI/180,sp=speed*rnd(.45,1.1);
+    parts.push({k:'c',x,y,vx:Math.cos(a)*sp,vy:-Math.sin(a)*sp,w:rnd(6,11),h:rnd(4,7),col:FXC[i%FXC.length],r:rnd(0,6.28),vr:rnd(-9,9),life:0,max:rnd(2.6,4.2)});
+  }
+}
+function rain(n){
+  for(let i=0;i<n;i++)parts.push({k:'c',x:rnd(0,FW),y:rnd(-30,-5),vx:rnd(-40,40),vy:rnd(60,200),w:rnd(6,11),h:rnd(4,7),col:FXC[i%FXC.length],r:rnd(0,6.28),vr:rnd(-9,9),life:0,max:rnd(3,4.5)});
+}
+function radial(x,y,col,n){
+  for(let i=0;i<n;i++){const a=rnd(0,6.283),sp=rnd(80,300);
+    parts.push({k:'c',x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,w:rnd(5,9),h:rnd(4,6),col:i%3?col:'#FAFBF6',r:rnd(0,6.28),vr:rnd(-9,9),life:0,max:rnd(1.2,2.2)})}
+}
+function burst(x,y,col){
+  const n=64;
+  for(let i=0;i<n;i++){const a=i/n*6.283+rnd(-.05,.05),sp=rnd(120,340);
+    parts.push({k:'s',x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,col:i%5===0?'#FFFFFF':col,life:0,max:rnd(.9,1.6)})}
+}
+const BCOL=['#FFBA00','#6D9773','#BB8A52','#ff7a90','#5ec8e5','#b48cff'];
+function balloon(){
+  const r=rnd(26,40);
+  balls.push({x:rnd(r,Math.max(r+1,FW-r)),y:FH+r*2,vy:-rnd(110,190),r,col:BCOL[Math.floor(rnd(0,BCOL.length))],ph:rnd(0,6.28),popY:rnd(FH*.12,FH*.55)});
+}
+function loop(t){
+  const dt=Math.min(.05,(t-lastT)/1000||.016);lastT=t;
+  cx.clearRect(0,0,FW,FH);
+  parts=parts.filter(p=>{
+    p.life+=dt;if(p.life>p.max||p.y>FH+40)return false;
+    const f=p.life/p.max;
+    if(p.k==='c'){
+      p.vx*=1-2*dt;p.vy=p.vy*(1-2*dt)+520*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.r+=p.vr*dt;
+      cx.globalAlpha=f>.8?(1-f)/.2:1;cx.save();cx.translate(p.x,p.y);cx.rotate(p.r*.3);cx.scale(1,Math.cos(p.r));
+      cx.fillStyle=p.col;cx.fillRect(-p.w/2,-p.h/2,p.w,p.h);cx.restore();
+    }else{
+      p.vx*=1-1.5*dt;p.vy=p.vy*(1-1.2*dt)+160*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;
+      cx.globalAlpha=1-f;cx.strokeStyle=p.col;cx.lineWidth=2.4;cx.lineCap='round';
+      cx.beginPath();cx.moveTo(p.x,p.y);cx.lineTo(p.x-p.vx*.035,p.y-p.vy*.035);cx.stroke();
+    }
+    return true;
+  });
+  cx.globalAlpha=1;
+  balls=balls.filter(b=>{
+    b.y+=b.vy*dt;b.x+=Math.sin(t/600+b.ph)*18*dt;
+    if(b.y<b.popY){radial(b.x,b.y,b.col,26);popSnd();return false}
+    const by=b.y+b.r*1.2;
+    cx.fillStyle=b.col;cx.beginPath();cx.ellipse(b.x,b.y,b.r,b.r*1.2,0,0,6.283);cx.fill();
+    cx.beginPath();cx.moveTo(b.x,by);cx.lineTo(b.x-5,by+9);cx.lineTo(b.x+5,by+9);cx.fill();
+    cx.strokeStyle='rgba(250,251,246,.75)';cx.lineWidth=1.5;cx.beginPath();cx.moveTo(b.x,by+9);
+    cx.quadraticCurveTo(b.x+10*Math.sin(t/300+b.ph),by+30,b.x,by+50);cx.stroke();
+    cx.fillStyle='rgba(255,255,255,.35)';cx.beginPath();cx.ellipse(b.x-b.r*.35,b.y-b.r*.4,b.r*.18,b.r*.3,.5,0,6.283);cx.fill();
+    return true;
+  });
+  if(parts.length||balls.length||pend>0)raf=requestAnimationFrame(loop);else{raf=0;cx.clearRect(0,0,FW,FH)}
+}
+// big = end of the day (long show); small = end of a set
+function celebrate(big){
+  applause(big?5.5:2.4,big?.8:.55);
+  if(REDUCED)return;
+  fxInit();fxStart();
+  const sp=600+FH*.6;
+  confetti(0,FH,big?90:55,62,40,sp);confetti(FW,FH,big?90:55,118,40,sp);
+  if(big){
+    for(let i=0;i<9;i++)later(300+i*420,()=>{burst(rnd(FW*.15,FW*.85),rnd(FH*.12,FH*.45),FXC[i%6]);boom()});
+    for(let i=0;i<10;i++)later(i*260,balloon);
+    later(1500,()=>rain(70));
+    later(1900,()=>{confetti(0,FH,70,62,40,sp);confetti(FW,FH,70,118,40,sp)});
+    later(3200,()=>rain(60));
+  }else{
+    for(let i=0;i<2;i++)later(350+i*450,()=>{burst(rnd(FW*.2,FW*.8),rnd(FH*.15,FH*.4),FXC[i]);boom()});
+    for(let i=0;i<4;i++)later(i*300,balloon);
+  }
 }
 function sparkle(el){
   const r=el.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
@@ -241,8 +451,11 @@ function cardEl(c,i){
     <div class="face back"><span class="badge"></span><p class="txt"></p><span class="hint">Tap to flip back</span></div></div>`;
   el.querySelectorAll('.badge')[0].textContent=c.cat;
   el.querySelectorAll('.badge')[1].textContent=c.lesson?'Lesson learned':'Take a moment';
-  el.querySelector('.front .txt').textContent=c.t;el.querySelectorAll('.txt').forEach(x=>x.dir='auto');
-  el.querySelector('.back .txt').textContent=c.lesson||'Say it slowly, out loud or in your head, and notice how it lands.';
+  const ft=el.querySelector('.front .txt'),bt=el.querySelector('.back .txt');
+  ft.innerHTML=rich(c.t);ft.style.fontSize=(c.t.length<120?1.15:c.t.length<220?1.05:c.t.length<350?.95:.88)+'rem';
+  const bl=c.lesson||'Say it slowly, out loud or in your head, and notice how it lands.';
+  bt.innerHTML=rich(bl);bt.style.fontSize=(bl.length<300?.98:bl.length<700?.9:.84)+'rem';
+  el.querySelectorAll('.txt').forEach(x=>x.dir='auto');
   const btn=el.querySelector('.read');
   btn.textContent=isRead?'Read ✓':'Read mindfully ✓';btn.disabled=isRead;
   const inner=el.querySelector('.inner');
@@ -274,6 +487,7 @@ function renderStats(){
   $('#st-pts').textContent=`⭐ ${S.points} pts`;
   const gen=dailyGeneral(),g=gen.filter(c=>day().read.includes(c.id)).length;
   $('#prog').textContent=`${g}/${gen.length}`;
+  $('#st-round').textContent='🧩 Set '+(day().rounds||1);
 }
 
 /* ---------- GAME LOGIC ---------- */
@@ -281,7 +495,7 @@ function markRead(c,el,btn){
   if(day().done||day().read.includes(c.id))return;
   begin();day().read.push(c.id);
   el.classList.add('done');btn.textContent='Read ✓';btn.disabled=true;
-  sparkle(btn);chime();qualify();persist();renderStats();
+  sparkle(btn);chime();qualify();persist();renderStats();afterRead();
 }
 // A day counts toward the streak once 5 cards are read or the 10 minutes finish
 function qualify(){const d=day();if(!d.counted&&(d.read.length>=DAILY||d.done))d.counted=true;recalc()}
@@ -299,15 +513,15 @@ function mergeState(r){
   Object.entries(r.days||{}).forEach(([k,rd])=>{
     const ld=S.days[k];if(!ld){S.days[k]=rd;return}
     ld.read=[...new Set([...ld.read,...(rd.read||[])])];ld.secs=Math.max(ld.secs||0,rd.secs||0);
-    ld.done=!!(ld.done||rd.done);ld.counted=!!(ld.counted||rd.counted);
+    ld.done=!!(ld.done||rd.done);ld.counted=!!(ld.counted||rd.counted);ld.rounds=Math.max(ld.rounds||1,rd.rounds||1);
   });
   recalc();
 }
-const sig=d=>Object.keys(d||{}).sort().map(k=>{const x=d[k];return k+':'+[...(x.read||[])].sort().join(',')+':'+Math.floor(x.secs||0)+':'+!!x.done+':'+!!x.counted}).join('|');
-const readSig=()=>JSON.stringify(Object.keys(S.days).sort().map(k=>S.days[k].read.slice().sort()));
+const sig=d=>Object.keys(d||{}).sort().map(k=>{const x=d[k];return k+':'+[...(x.read||[])].sort().join(',')+':'+Math.floor(x.secs||0)+':'+!!x.done+':'+!!x.counted+':'+(x.rounds||1)}).join('|');
+const readSig=()=>JSON.stringify(Object.keys(S.days).sort().map(k=>[S.days[k].rounds||1,S.days[k].read.slice().sort()]));
 
 /* ---------- TIMER (hard stop) ---------- */
-let started=false,last=0;
+let started=false,last=0,paused=false,offering=false,view='today';
 function begin(){if(!started&&!day().done){started=true;last=Date.now()}}
 function drawTimer(){
   const left=Math.max(0,LIMIT-day().secs),m=Math.floor(left/60),s=Math.floor(left%60);
@@ -315,20 +529,58 @@ function drawTimer(){
   $('#fill').style.width=Math.min(100,day().secs/LIMIT*100)+'%';
 }
 setInterval(()=>{
-  if(!started||document.hidden||day().done)return;     // only counts while the tab is visible
+  if(paused||!started||document.hidden||day().done)return;     // only counts while the tab is visible
   const n=Date.now();day().secs+=(n-last)/1000;last=n;drawTimer();
   if(Math.floor(day().secs)%5===0)persist();
-  if(day().secs>=LIMIT)finish();
+  if(day().secs>=LIMIT)finish('time');
 },1000);
 document.addEventListener('visibilitychange',()=>{last=Date.now();persist()});
-function finish(){
-  const d=day();d.secs=LIMIT;d.done=true;qualify();persist();renderStats();drawTimer();showOver();chime();
+const fmt=s=>{s=Math.max(0,Math.round(s));return pad(Math.floor(s/60))+':'+pad(s%60)};
+function finish(why){
+  const d=day();if(d.done)return;
+  if(why==='time')d.secs=LIMIT;
+  d.done=true;qualify();persist();
+  $('#more-dlg').classList.remove('on');offering=false;paused=false;
+  renderStats();drawTimer();showOver();celebrate(true);
 }
 function showOver(){
-  const d=day();
-  $('#sum').textContent=`You read ${d.read.length} cards today · ${S.streak} day streak · ${S.points} points.`;
+  const d=day(),sets=d.rounds||1;
+  $('#sum').textContent=`You read ${d.read.length} cards in ${sets} set${sets>1?'s':''} · ${S.streak} day streak · ${S.points} points.`;
+  $('#lk').textContent=(d.secs>=LIMIT-1?'Your 10 minutes are up.':'You wrapped up with time to spare.')+' Close the tab and carry these with you. New cards arrive tomorrow.';
   $('#over').classList.add('on');document.body.style.overflow='hidden';
 }
+
+/* ---------- SETS: after a set, offer another one if there is time left ---------- */
+const roundCards=()=>[...dailyGeneral(),...contextCards()];
+function roundComplete(){const r=roundCards(),rd=day().read;return r.length>0&&r.every(c=>rd.includes(c.id))}
+function afterRead(){if(!offering&&!day().done&&roundComplete())setTimeout(()=>offerMore(),700)}
+function checkRound(){if(view==='today'&&!day().done&&!offering&&roundComplete())offerMore(true)}
+function offerMore(quiet){
+  const d=day();if(d.done||offering||view!=='today')return;
+  const left=LIMIT-d.secs;
+  if(left<45){finish('time');return}              // almost no time left: wrap up the day
+  offering=true;paused=true;
+  if(!quiet)celebrate(false);
+  const est=Math.max(60,Math.round(d.secs/(d.rounds||1)/30)*30);
+  $('#m-left').textContent=`You have ${fmt(left)} left today.`;
+  $('#m-est').textContent=`A set takes you about ${est<90?'1':Math.round(est/60)} min. Want another one?`;
+  $('#more-dlg').classList.add('on');$('#m-yes').focus();
+}
+function nextRound(){
+  const d=day();$('#more-dlg').classList.remove('on');offering=false;
+  let tries=0;
+  do{d.rounds=(d.rounds||1)+1;tries++}while(!roundCards().some(c=>!d.read.includes(c.id))&&tries<80);
+  if(!roundCards().some(c=>!d.read.includes(c.id))){paused=false;finish('choice');return}   // library used up
+  paused=false;last=Date.now();
+  persist();renderCols();renderStats();scrollTo({top:0,behavior:'smooth'});chime();
+}
+$('#m-yes').onclick=nextRound;
+$('#m-no').onclick=()=>finish('choice');
+
+/* ---------- SOUND TOGGLE ---------- */
+const drawSnd=()=>{$('#snd').textContent=MUTE?'🔇':'🔊';$('#snd').setAttribute('aria-label',MUTE?'Sound off':'Sound on')};
+$('#snd').onclick=()=>{MUTE=!MUTE;localStorage.setItem('aff-mute',MUTE?'1':'0');drawSnd();if(!MUTE)chime()};
+drawSnd();
 
 /* ---------- STORAGE + FIRESTORE ---------- */
 let ref=null,saveT;
@@ -355,12 +607,13 @@ function applyRemote(r){
   localStorage.setItem('aff-state',JSON.stringify(S));
   renderStats();drawTimer();
   if(readSig()!==cardsBefore)renderCols();
-  if(day().done&&!MANAGE&&!$('#over').classList.contains('on'))showOver();
+  if(view==='dash')renderDash();
+  if(day().done&&view==='today'&&!$('#over').classList.contains('on'))showOver();
   if(sig(S.days)!==before)persist();        // we had something the other device lacked: send it back
 }
 async function pullLib(t){
   const q=await libCol.get();
-  LIB={tags:t.tags,items:q.docs.map(d=>d.data()).sort((a,b)=>a.n-b.n),seq:0,updated:t.updated};
+  LIB={tags:t.tags,items:q.docs.map(d=>d.data()).sort((a,b)=>(a.n||0)-(b.n||0)),seq:0,updated:t.updated};
   LIB.seq=LIB.items.reduce((m,i)=>Math.max(m,i.n||0),0);
   localStorage.setItem('aff-lib',JSON.stringify(LIB));refreshAll();
   if(!$('#lib').hidden){renderForm();renderTypeFilter();renderList()}
@@ -393,7 +646,7 @@ $('#a-no').onclick=()=>$('#auth').hidden=true;
 $('#so').onclick=()=>firebase.auth().signOut();
 
 /* ---------- LIBRARY PAGE (add / edit / delete, up to 1000) ---------- */
-const MAX=1000,MANAGE=new URLSearchParams(location.search).has('manage');
+const MAX=1000,MANAGE=new URLSearchParams(location.search).has('manage'),DASH=new URLSearchParams(location.search).has('dash');
 let editing=null,formType=null,shown=50,libCol=null,tagsRef=null;
 const uid8=()=>'u'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const msg=t=>{$('#f-msg').textContent=t;clearTimeout(msg.t);msg.t=setTimeout(()=>$('#f-msg').textContent='',3500)};
@@ -427,22 +680,22 @@ function renderTypeFilter(){
 }
 function resetForm(){
   editing=null;$('#f-t').value='';$('#f-l').value='';
-  $('#fh').textContent='New affirmation';$('#f-save').textContent='Add affirmation';$('#f-cancel').hidden=true;
+  $('#fh').textContent='New affirmation';$('#f-save').textContent='Add affirmation';$('#f-cancel').hidden=true;refreshTA();
 }
 function renderList(){
   const q=$('#q').value.trim().toLowerCase(),ft=$('#qt').value,tm=Object.fromEntries(LIB.tags.map(t=>[t.key,t]));
-  const rows=LIB.items.filter(i=>(!ft||i.type===ft)&&(!q||(i.t+' '+i.lesson).toLowerCase().includes(q))).reverse();
+  const rows=LIB.items.filter(i=>(!ft||i.type===ft)&&(!q||strip(i.t+' '+i.lesson).toLowerCase().includes(q))).sort((a,b)=>(b.ts||0)-(a.ts||0)||(b.n||0)-(a.n||0));
   $('#count').textContent=`${LIB.items.length} / ${MAX}`;
   const ul=$('#list');
   ul.replaceChildren(...rows.slice(0,shown).map(i=>{
     const li=document.createElement('li');
     li.innerHTML='<div class="rt"><p dir="auto"></p><span class="badge"></span></div><div class="ra"><button class="mini" type="button">Edit</button><button class="mini" type="button">Delete</button></div>';
-    li.querySelector('p').textContent=i.t+(i.lesson?'  📖':'');
+    li.querySelector('p').innerHTML=rich(i.t)+(i.lesson?'  📖':'');
     li.querySelector('.badge').textContent=(tm[i.type]||{label:'?'}).label;
     const [e,d]=li.querySelectorAll('.mini');
     e.onclick=()=>{editing=i.id;formType=i.type;$('#f-t').value=i.t;$('#f-l').value=i.lesson||'';
       $('#fh').textContent='Edit affirmation';$('#f-save').textContent='Save changes';$('#f-cancel').hidden=false;
-      renderForm();$('#f-t').focus();$('#f-t').scrollIntoView({behavior:'smooth',block:'center'})};
+      renderForm();refreshTA();$('#f-t').focus();$('#f-t').scrollIntoView({behavior:'smooth',block:'center'})};
     d.onclick=()=>{
       if(d.dataset.armed){LIB.items=LIB.items.filter(x=>x.id!==i.id);if(editing===i.id)resetForm();saveLib({del:i.id});renderList();refreshAll()}
       else{d.dataset.armed=1;d.textContent='Tap again to delete';setTimeout(()=>{delete d.dataset.armed;d.textContent='Delete'},3000)}};
@@ -450,12 +703,19 @@ function renderList(){
   if(!rows.length)ul.innerHTML='<li class="empty">Nothing here yet.</li>';
   $('#more').hidden=rows.length<=shown;
 }
-function openLib(on){
-  $('#lib').hidden=!on;$('#main').hidden=on;$('#bar').hidden=on;
-  $('#nav').textContent=on?'← Back to today':'✏️ Library';
-  if(on){renderForm();renderTypeFilter();renderList()}else if(day().done)showOver();
+function setView(v){
+  view=v;
+  $('#main').hidden=v!=='today';$('#bar').hidden=v!=='today';$('#lib').hidden=v!=='lib';$('#dash').hidden=v!=='dash';
+  $('#nav').textContent=v==='lib'?'← Back to today':'✏️ Library';
+  $('#dnav').textContent=v==='dash'?'← Back to today':'📊 Dashboard';
+  if(v==='lib'){renderForm();renderTypeFilter();renderList();refreshTA()}
+  else if(v==='dash')renderDash();
+  else if(day().done)showOver();else checkRound();
+  scrollTo(0,0);
 }
-$('#nav').onclick=()=>openLib($('#lib').hidden);
+function openLib(on){setView(on?'lib':'today')}
+$('#nav').onclick=()=>setView(view==='lib'?'today':'lib');
+$('#dnav').onclick=()=>setView(view==='dash'?'today':'dash');
 $('#f-cancel').onclick=resetForm;
 $('#f-save').onclick=()=>{
   const t=$('#f-t').value.trim(),lesson=$('#f-l').value.trim();
@@ -464,9 +724,9 @@ $('#f-save').onclick=()=>{
   if(editing){const it=LIB.items.find(i=>i.id===editing);Object.assign(it,{t,type:formType,lesson});saveLib({set:it});msg('Changes saved ✓')}
   else{
     if(LIB.items.length>=MAX)return msg(`The library is full (${MAX}). Delete one to add more.`);
-    const it={id:uid8(),n:++LIB.seq,t,type:formType,lesson};LIB.items.push(it);saveLib({set:it});msg('Added ✓');
+    LIB.seq=(Number(LIB.seq)||LIB.items.reduce((m,i)=>Math.max(m,i.n||0),0))+1;const it={id:uid8(),n:LIB.seq,ts:Date.now(),t,type:formType,lesson};LIB.items.push(it);saveLib({set:it});msg('Added ✓');
   }
-  resetForm();renderList();refreshAll();$('#f-t').focus();
+  resetForm();$('#q').value='';$('#qt').value='';shown=50;renderList();refreshAll();$('#f-t').focus();
 };
 $('#nt-open').onclick=()=>{$('#nt').hidden=!$('#nt').hidden;$('#nt-n').focus()};
 $('#nt-add').onclick=()=>{
@@ -489,9 +749,132 @@ $('#imp').onchange=async e=>{
 };
 {const qp=new URLSearchParams(location.search);qp.set('manage','1');$('#mlink').href='?'+qp}
 
+/* ---------- RICH TEXT EDITOR: toolbar, auto-grow, preview ---------- */
+function fit(ta){if(!ta.offsetParent)return;ta.style.height='auto';ta.style.height=(ta.scrollHeight+4)+'px'}
+function wrap(ta,m){
+  const v=ta.value,L=m.length;let a=ta.selectionStart,b=ta.selectionEnd;
+  if(a===b){while(a>0&&!/\s/.test(v[a-1]))a--;while(b<v.length&&!/\s/.test(v[b]))b++}     // no selection: use the word at the cursor
+  let out,ns,ne;
+  if(a===b){out=v.slice(0,a)+m+m+v.slice(b);ns=ne=a+L}
+  else if(v.slice(a-L,a)===m&&v.slice(b,b+L)===m){out=v.slice(0,a-L)+v.slice(a,b)+v.slice(b+L);ns=a-L;ne=b-L}   // already formatted: remove it
+  else{out=v.slice(0,a)+m+v.slice(a,b)+m+v.slice(b);ns=a+L;ne=b+L}
+  if(out.length>ta.maxLength&&ta.maxLength>0)return;
+  ta.value=out;ta.focus();ta.setSelectionRange(ns,ne);ta.dispatchEvent(new Event('input'));
+}
+function mkFmt(ta){
+  const bar=document.createElement('div');bar.className='fmt';
+  [['**','<b>B</b>','Bold (Ctrl+B)'],['==','<mark>H</mark>','Highlight'],['__','<u>U</u>','Underline (Ctrl+U)']].forEach(([m,h,t])=>{
+    const b=document.createElement('button');b.type='button';b.innerHTML=h;b.title=t;b.setAttribute('aria-label',t);
+    b.onmousedown=e=>e.preventDefault();b.onclick=()=>wrap(ta,m);bar.append(b)});
+  const c=document.createElement('span');c.className='cnt';bar.append(c);
+  const pv=document.createElement('div');pv.className='prev';pv.dir='auto';pv.hidden=true;
+  ta.before(bar);ta.after(pv);
+  ta.refresh=()=>{fit(ta);c.textContent=ta.value.length+' / '+ta.maxLength;const has=/\*\*|==|__/.test(ta.value);pv.hidden=!has;if(has)pv.innerHTML=rich(ta.value)};
+  ta.addEventListener('input',ta.refresh);
+  ta.addEventListener('keydown',e=>{
+    if((e.ctrlKey||e.metaKey)&&!e.shiftKey&&!e.altKey){const m={b:'**',u:'__'}[e.key.toLowerCase()];if(m){e.preventDefault();wrap(ta,m)}}});
+  ta.refresh();
+}
+mkFmt($('#f-t'));mkFmt($('#f-l'));
+const refreshTA=()=>{$('#f-t').refresh();$('#f-l').refresh()};
+
+/* ---------- DASHBOARD ---------- */
+const WEEK_START=6;      // first day of the week in the calendar: 6 = Saturday, 0 = Sunday, 1 = Monday
+let calY=now.getFullYear(),calM=now.getMonth(),selDay=null;
+const cnt=k=>(S.days[k]&&S.days[k].read.length)||0;
+const lvl=n=>n<=0?0:n<=5?1:n<=12?2:n<=22?3:4;
+function countUp(el,to){const t0=performance.now();(function f(t){const p=Math.min(1,(t-t0)/700);el.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)})(t0)}
+function renderDash(){renderTiles();renderCal();renderBars();renderMonths();renderWeekdays()}
+function renderTiles(){
+  const ks=Object.keys(S.days),total=ks.reduce((a,k)=>a+cnt(k),0),used=ks.filter(k=>cnt(k)>0).length;
+  const mins=Math.round(ks.reduce((a,k)=>a+(S.days[k].secs||0),0)/60),sets=ks.filter(k=>cnt(k)>0).reduce((a,k)=>a+(S.days[k].rounds||1),0);
+  const T=[['🔥',S.streak,'Day streak'],['🏆',S.best,'Best streak'],['📖',total,'Cards read'],['📅',used,'Days practiced'],['🧩',sets,'Sets finished'],['⏱️',mins,'Minutes spent']];
+  $('#tiles').innerHTML=T.map((t,i)=>`<div class="tile" style="animation-delay:${i*60}ms"><span class="ti">${t[0]}</span><b>0</b><small>${t[2]}</small></div>`).join('');
+  $('#tiles').querySelectorAll('b').forEach((b,i)=>countUp(b,T[i][1]));
+}
+function dayInfo(k){
+  const [y,m,d]=k.split('-').map(Number),dd=S.days[k]||{},n=cnt(k),sets=dd.rounds||1,mins=Math.round((dd.secs||0)/60);
+  const name=new Date(y,m-1,d).toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'});
+  return n?`${name} · ${n} card${n===1?'':'s'} · ${sets} set${sets===1?'':'s'} · ${mins} min${dd.counted?' · 🔥 streak day':''}`:`${name} · nothing logged`;
+}
+function renderCal(){
+  const first=new Date(calY,calM,1),dim=new Date(calY,calM+1,0).getDate(),lead=(first.getDay()-WEEK_START+7)%7;
+  const names=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],cal=$('#cal');
+  $('#cm-title').textContent=first.toLocaleDateString(undefined,{month:'long',year:'numeric'});
+  $('#cm-next').disabled=calY*12+calM>=now.getFullYear()*12+now.getMonth();
+  cal.replaceChildren();
+  for(let i=0;i<7;i++){const h=document.createElement('div');h.className='dn';h.textContent=names[(WEEK_START+i)%7];cal.append(h)}
+  for(let i=0;i<lead;i++)cal.append(document.createElement('div'));
+  let total=0,days=0;
+  for(let d=1;d<=dim;d++){
+    const k=`${calY}-${pad(calM+1)}-${pad(d)}`,n=cnt(k),dd=S.days[k],fut=k>TODAY;
+    total+=n;if(n)days++;
+    const b=document.createElement('button');b.type='button';
+    b.className='cell l'+lvl(n)+(dd&&dd.counted?' ctd':'')+(k===TODAY?' today':'')+(fut?' fut':'')+(k===selDay?' sel':'');
+    b.style.setProperty('--i',lead+d);
+    b.innerHTML=`<span class="d">${d}</span><span class="n">${n||''}</span>`;
+    b.setAttribute('aria-label',`${d}: ${n} cards`);
+    if(!fut)b.onclick=()=>{selDay=k;cal.querySelectorAll('.cell.sel').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');$('#cal-info').textContent=dayInfo(k)};
+    cal.append(b);
+  }
+  $('#cal-info').textContent=selDay&&selDay.startsWith(`${calY}-${pad(calM+1)}-`)?dayInfo(selDay):`This month: ${total} card${total===1?'':'s'} on ${days} day${days===1?'':'s'}. Tap a day for details.`;
+  renderWeeks(lead,dim);
+}
+function renderBars(){
+  const ks=[];for(let i=13;i>=0;i--){const dt=new Date();dt.setDate(dt.getDate()-i);ks.push(keyOf(dt))}
+  const mx=Math.max(10,...ks.map(cnt));
+  $('#bars').innerHTML=ks.map((k,i)=>`<div class="bc${k===TODAY?' t':''}"><span class="v">${cnt(k)||''}</span><i style="--i:${i};height:${Math.max(3,Math.round(cnt(k)/mx*110))}px"></i><small>${+k.slice(8)}</small></div>`).join('');
+}
+const MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const r1=v=>Math.round(v*10)/10;
+function barChart(el,items,best){
+  const mx=Math.max(1,...items.map(i=>i.v));
+  el.innerHTML=items.map((it,i)=>`<div class="bc${i===best?' t':''}"><span class="v">${it.v?r1(it.v):''}</span><i style="--i:${i};height:${Math.max(3,Math.round(it.v/mx*110))}px"></i><small>${it.label}</small></div>`).join('');
+}
+const bestOf=items=>{let b=-1,m=0;items.forEach((it,i)=>{if(it.v>m){m=it.v;b=i}});return b};
+function renderWeeks(lead,dim){
+  const n=Math.ceil((lead+dim)/7),W=Array.from({length:n},(_,i)=>({label:'W'+(i+1),v:0,a:0,b:0}));
+  for(let d=1;d<=dim;d++){const w=W[Math.floor((lead+d-1)/7)];w.v+=cnt(`${calY}-${pad(calM+1)}-${pad(d)}`);w.a=w.a||d;w.b=d}
+  barChart($('#wk'),W,bestOf(W));
+  const bi=bestOf(W);
+  $('#wk-info').textContent=bi<0?'No cards logged this month yet.':`Best week: W${bi+1} (${W[bi].a}–${W[bi].b} ${MN[calM]}) with ${W[bi].v} cards.`;
+}
+function renderMonths(){
+  const ks=Object.keys(S.days).filter(k=>cnt(k)>0).sort();
+  if(!ks.length){$('#mo').innerHTML='';$('#mo-info').textContent='Nothing to compare yet.';return}
+  let y=+ks[0].slice(0,4),m=+ks[0].slice(5,7)-1;const M=[];
+  while(y*12+m<=now.getFullYear()*12+now.getMonth()){
+    const p=`${y}-${pad(m+1)}-`;M.push({label:MN[m]+(m===0?" '"+String(y).slice(2):''),v:ks.filter(k=>k.startsWith(p)).reduce((a,k)=>a+cnt(k),0),y,m});
+    if(++m>11){m=0;y++}
+  }
+  const shown=M.slice(-12),bi=bestOf(shown),cur=shown[shown.length-1],prev=shown[shown.length-2];
+  barChart($('#mo'),shown,bi);
+  let t=`Best month: ${MN[shown[bi].m]} ${shown[bi].y} with ${shown[bi].v} cards.`;
+  if(prev&&prev.v>0){const c=Math.round((cur.v-prev.v)/prev.v*100);t+=` This month so far: ${c>=0?'+':''}${c}% vs ${MN[prev.m]}.`}
+  $('#mo-info').textContent=t;
+}
+function renderWeekdays(){
+  const ks=Object.keys(S.days).filter(k=>cnt(k)>0).sort(),names=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  if(!ks.length){$('#wd').innerHTML='';$('#wd-info').textContent='Nothing to compare yet.';return}
+  const sum=Array(7).fill(0),num=Array(7).fill(0),end=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+  for(let dt=new Date(+ks[0].slice(0,4),+ks[0].slice(5,7)-1,+ks[0].slice(8)); dt<=end; dt.setDate(dt.getDate()+1)){
+    sum[dt.getDay()]+=cnt(keyOf(dt));num[dt.getDay()]++;
+  }
+  const items=Array.from({length:7},(_,i)=>{const w=(WEEK_START+i)%7;return{label:names[w],v:num[w]?sum[w]/num[w]:0,w}});
+  const bi=bestOf(items);barChart($('#wd'),items,bi);
+  $('#wd-info').textContent=`Best day: ${new Date(2024,0,7+items[bi].w).toLocaleDateString(undefined,{weekday:'long'})} with ${r1(items[bi].v)} cards on average (days with no practice count as 0).`;
+}
+$('#cm-prev').onclick=()=>{calM--;if(calM<0){calM=11;calY--}selDay=null;renderCal()};
+$('#cm-next').onclick=()=>{calM++;if(calM>11){calM=0;calY++}selDay=null;renderCal()};
+
+/* links on the "done" screen open the views inside the page (no reload) */
+const hideOver=()=>{$('#over').classList.remove('on');document.body.style.overflow=''};
+$('#dlink').onclick=e=>{e.preventDefault();hideOver();setView('dash')};
+$('#mlink').onclick=e=>{e.preventDefault();hideOver();setView('lib')};
+
 /* ---------- INIT ---------- */
 recalc();refreshAll();
-if(MANAGE)openLib(true);else if(day().done)showOver();
+if(MANAGE)setView('lib');else if(DASH)setView('dash');else if(day().done)showOver();else checkRound();
 initCloud();
 </script>
 </body></html>
