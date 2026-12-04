@@ -267,10 +267,10 @@ const TODAY=keyOf(new Date());
 const YEST=keyOf(new Date(Date.now()-864e5));
 const now=new Date();
 const DAYNUM=Math.floor((Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())-EPOCH)/864e5);
-const blank=()=>({points:0,streak:0,best:0,lastDay:'',days:{},updated:0});
+const blank=()=>({points:0,streak:0,best:0,lastDay:'',days:{},updated:0,shown:{}});
 let S;
 try{S=Object.assign(blank(),JSON.parse(localStorage.getItem('aff-state')))}catch{S=blank()}
-const day=()=>S.days[TODAY]||(S.days[TODAY]={read:[],secs:0,done:false,counted:false,rounds:1});
+const day=()=>S.days[TODAY]||(S.days[TODAY]={read:[],secs:0,done:false,counted:false,rounds:1,picks:{}});
 let tags=[];try{tags=JSON.parse(localStorage.getItem('aff-tags'))||[]}catch{}
 const ctxTags=()=>LIB.tags.filter(t=>t.scope==='ctx');
 
@@ -282,25 +282,36 @@ const strip=t=>String(t||'').replace(/\*\*|==|__/g,'');
 /* ---------- ROTATION ---------- */
 // Each extra set a day moves the rotation forward, so the next set (and tomorrow) always shows new cards
 const rIdx=()=>Math.max(0,(day().rounds||1)-1);
-const extraBefore=()=>Object.keys(S.days).filter(k=>k<TODAY).reduce((a,k)=>a+Math.max(0,(S.days[k].rounds||1)-1),0);
-const stepNum=()=>DAYNUM+extraBefore()+rIdx();
 const card=i=>({id:i.id,t:i.t,lesson:i.lesson,cat:(LIB.tags.find(t=>t.key===i.type)||{label:''}).label});
-// 5 cards/day from every "daily" type, in the order they were added; wraps after the last one
+// Least-recently-shown first: never-shown cards come first, then the oldest shown. New cards you add jump the queue; categories alternate.
+function pickLRU(pool,n,slot){
+  if(!pool.length||n<1)return [];
+  const d=day();d.picks=d.picks||{};S.shown=S.shown||{};
+  const byId=Object.fromEntries(pool.map(i=>[i.id,i]));
+  const want=Math.min(n,pool.length);
+  let ids=(d.picks[slot]||[]).filter(id=>byId[id]);
+  if(ids.length<want){
+    const rk={},c={};
+    pool.forEach(i=>{rk[i.id]=c[i.type]=(c[i.type]||0)+1});
+    const add=pool.filter(i=>!ids.includes(i.id))
+      .sort((a,b)=>(S.shown[a.id]??-1)-(S.shown[b.id]??-1)||(a.ts?0:1)-(b.ts?0:1)||rk[a.id]-rk[b.id]||(a.n||0)-(b.n||0))
+      .slice(0,want-ids.length);
+    add.forEach(i=>S.shown[i.id]=DAYNUM);
+    ids=ids.concat(add.map(i=>i.id));
+    d.picks[slot]=ids;persist();
+  }
+  return ids.slice(0,want).map(id=>byId[id]);
+}
+// 5 cards per set from every "daily" type
 function dailyGeneral(){
   const daily=new Set(LIB.tags.filter(t=>t.scope==='daily').map(t=>t.key));
-  const pool=LIB.items.filter(i=>daily.has(i.type));
-  if(!pool.length)return [];
-  const n=Math.min(DAILY,pool.length),start=(((stepNum()*DAILY)%pool.length)+pool.length)%pool.length;
-  return Array.from({length:n},(_,i)=>card(pool[(start+i)%pool.length]));
+  return pickLRU(LIB.items.filter(i=>daily.has(i.type)),DAILY,'g'+rIdx()).map(card);
 }
-// 3 context cards from the selected types, advancing through each type's cards day by day
+// 3 context cards from the selected types
 function contextCards(){
-  const ps=tags.map(k=>LIB.items.filter(i=>i.type===k));
-  const counts=ps.length>1?[2,1]:[3];
-  const sn=stepNum();if(ps.length>1&&sn%2)counts.reverse();
-  const out=[];
-  ps.forEach((p,j)=>{const c=Math.min(counts[j],p.length);for(let n=0;n<c;n++)out.push(card(p[(sn*counts[j]+n)%p.length]))});
-  return out;
+  const counts=tags.length>1?[2,1]:[3];
+  if(tags.length>1&&(DAYNUM+rIdx())%2)counts.reverse();
+  return tags.flatMap((k,j)=>pickLRU(LIB.items.filter(i=>i.type===k),counts[j],'c'+rIdx()+':'+k).map(card));
 }
 
 /* ---------- AUDIO + SPARKLES ---------- */
@@ -508,15 +519,18 @@ function recalc(){
 }
 // Union of two devices' histories: cards read, longest time, finished flags
 function mergeState(r){
+  S.shown=S.shown||{};
+  Object.entries(r.shown||{}).forEach(([id,v])=>{S.shown[id]=Math.max(S.shown[id]??-1,v)});
   Object.entries(r.days||{}).forEach(([k,rd])=>{
     const ld=S.days[k];if(!ld){S.days[k]=rd;return}
+    ld.picks=(!(ld.read||[]).length&&rd.picks)?rd.picks:Object.assign({},rd.picks||{},ld.picks||{});
     ld.read=[...new Set([...ld.read,...(rd.read||[])])];ld.secs=Math.max(ld.secs||0,rd.secs||0);
     ld.done=!!(ld.done||rd.done);ld.counted=!!(ld.counted||rd.counted);ld.rounds=Math.max(ld.rounds||1,rd.rounds||1);
   });
   recalc();
 }
 const sig=d=>Object.keys(d||{}).sort().map(k=>{const x=d[k];return k+':'+[...(x.read||[])].sort().join(',')+':'+Math.floor(x.secs||0)+':'+!!x.done+':'+!!x.counted+':'+(x.rounds||1)}).join('|');
-const readSig=()=>JSON.stringify(Object.keys(S.days).sort().map(k=>[S.days[k].rounds||1,S.days[k].read.slice().sort()]));
+const readSig=()=>JSON.stringify(Object.keys(S.days).sort().map(k=>[S.days[k].rounds||1,S.days[k].read.slice().sort(),S.days[k].picks||{}]));
 
 /* ---------- TIMER (hard stop) ---------- */
 let started=false,last=0,paused=false,offering=false,view='today';
